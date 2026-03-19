@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Keila ✨</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #050a0f;
+            --accent-glow: #00f2ff;
+            --flower-yellow: #ffeb3b;
+            --leaf-cyan: #00acc1;
+            --glass-dark: rgba(255, 255, 255, 0.05);
+            --text-light: #e0f7fa;
+            --neon-pink: #ff66b2;
+            --neon-gold: #ffd700;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #0d1b2a 0%, #050a0f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            color: var(--text-light);
+            touch-action: manipulation;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: radial-gradient(white 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.1;
+            animation: stars 100s linear infinite;
+        }
+
+        @keyframes stars { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+        .pantalla {
+            position: absolute;
+            width: 85%;
+            max-width: 380px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .oculta { opacity: 0; pointer-events: none; transform: scale(0.9) translateY(30px); filter: blur(10px); }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0;
+            text-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+        }
+
+        #subTexto { font-size: 1.1rem; opacity: 0; transition: 1s; margin-top: 10px; font-weight: 300; }
+        #subTexto.visible { opacity: 0.8; }
+
+        video {
+            width: 100%;
+            border-radius: 30px;
+            border: 2px solid rgba(0, 242, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+        }
+
+        .carta {
+            padding: 30px;
+            background: var(--glass-dark);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        button {
+            padding: 14px 32px;
+            border: 1px solid var(--accent-glow);
+            border-radius: 50px;
+            background: transparent;
+            color: var(--accent-glow);
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+
+        button:hover { background: var(--accent-glow); color: #000; box-shadow: 0 0 30px var(--accent-glow); }
+
+        #botonNo { border-color: #555; color: #888; box-shadow: none; }
+
+        #p5 { justify-content: flex-start; padding-top: 2vh; }
+
+        #contenedorRegalo {
+            width: 100%;
+            height: 35vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #p5 h2 {
+            font-size: 2.2rem;
+            color: var(--neon-gold);
+            text-shadow: 0 0 15px var(--neon-gold);
+            margin: 10px 0;
+        }
+
+        .texto-final p {
+            font-size: 1rem;
+            color: #b0bec5;
+            margin: 5px 0;
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        .area-botones-final {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        /* Brillo dorado intenso para el botón del link */
+        .btn-recuerdo {
+            background: rgba(195, 148, 35, 0.1) !important;
+            border-color: #ffd700 !important;
+            color: #ffd700 !important;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4) !important;
+            transition: 0.3s;
+        }
+
+        .btn-recuerdo:hover {
+            background: #ffd700 !important;
+            color: #000 !important;
+            box-shadow: 0 0 30px #ffd700 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="pantalla" id="p1">
+    <h1 id="holaTexto"></h1>
+    <h2 id="subTexto">Hoy no es un dia cualquiera... 🎉</h2>
+    <div id="areaBotones" style="height: 150px; display: flex; gap: 20px; align-items: center; margin-top: 40px;">
+        <button id="botonNo">No 😢</button>
+        <button id="botonSi" onclick="irAlVideo()">¡Continuar! 😊</button>
+    </div>
+</div>
+
+<div class="pantalla oculta" id="p3">
+    <video id="miVideo" muted playsinline loop>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+    <br>
+    <button onclick="siguiente(3)">Continuar ✨</button>
+</div>
+
+<div class="pantalla oculta" id="p4">
+    <div class="carta">
+        <p id="texto"></p>
+    </div>
+    <br>
+    <button onclick="prepararRegalo()">Ver regalo final 🎁</button>
+</div>
+
+<div class="pantalla oculta" id="p5">
+    <div id="contenedorRegalo">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <g id="regalo3D" transform="translate(10, 30) scale(0.8)">
+                <rect x="15" y="40" width="70" height="50" rx="5" fill="#3e104e" />
+                <path d="M15,40 L50,60 L85,40 Z" fill="#2a0a38" />
+                <rect x="10" y="25" width="80" height="20" rx="3" fill="#5c1a75" transform="rotate(-5, 50, 25)">
+                     <animateTransform attributeName="transform" type="rotate" values="-5, 50, 25; -15, 50, 25; -5, 50, 25" dur="3s" repeatCount="indefinite" />
+                </rect>
+                <path d="M50,25 C40,10 20,20 50,35 C80,20 60,10 50,25 Z" fill="#ffd700" />
+                <rect x="45" y="40" width="10" height="50" fill="#ffd700" opacity="0.8" />
+            </g>
+        </svg>
+    </div>
+
+    <div class="texto-final">
+        <h2>¡Feliz Cumpleaños! 🎉</h2>
+        <p>Que este nuevo año te traiga paz, crecimiento y muchas razones para sonreír...</p>
+        <p>Espero que este año esté lleno de cosas increíbles para ti. Te mereces lo mejor hoy y siempre. 🌸✨</p>
+    </div>
+    
+    <div class="area-botones-final">
+        <button class="btn-recuerdo" onclick="guardarRecuerdo()">GUARDAR RECUERDO (LINK)</button>
+        <button onclick="location.reload()" style="border-color: #555; color: #ccc; font-size: 0.7rem; padding: 10px;">Reiniciar</button>
+    </div>
+</div>
+
+<script>
+    const nombreAmiga = "KEILA";
+    const saludo = `Hola, ${nombreAmiga}`;
+    let j = 0;
+
+    function escribirHola() {
+        if(j < saludo.length) {
+            document.getElementById("holaTexto").innerHTML += saludo.charAt(j);
+            j++;
+            setTimeout(escribirHola, 100);
+        } else {
+            document.getElementById("subTexto").classList.add("visible");
+        }
+    }
+    window.onload = escribirHola;
+
+    const btnNo = document.getElementById("botonNo");
+    function moverBoton(e) {
+        if(e) e.preventDefault();
+        const p = 50;
+        const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - p);
+        const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - p);
+        btnNo.style.position = "fixed";
+        btnNo.style.left = x + "px";
+        btnNo.style.top = y + "px";
+    }
+    btnNo.addEventListener("mouseover", moverBoton);
+    btnNo.addEventListener("touchstart", moverBoton);
+
+    function irAlVideo() {
+        btnNo.style.display = "none";
+        document.getElementById("p1").classList.add("oculta");
+        document.getElementById("p3").classList.remove("oculta");
+        document.getElementById("miVideo").play();
+    }
+
+    function siguiente(n) {
+        document.querySelectorAll('.pantalla').forEach(p => p.classList.add('oculta'));
+        document.getElementById("p" + (n + 1)).classList.remove("oculta");
+        if(n === 3) escribirMensaje();
+    }
+
+    const m = "¡Hoy quiero desearte un cumpleaños muy bonito. Me alegra haber compartido momentos contigo y espero que este nuevo año te traiga tranquilidad, crecimiento y muchas cosas buenas. Que sigas siendo esa persona linda, auténtica y con carácter que siempre destaca. Disfruta tu día!Que sigas creciendo, brillando y logrando todo lo que te propongas. Feliz cumpleaños. 🌸✨";
+    let i = 0;
+    function escribirMensaje() {
+        if(i < m.length) {
+            document.getElementById("texto").innerHTML += m.charAt(i);
+            i++;
+            setTimeout(escribirMensaje, 40);
+        }
+    }
+
+    function prepararRegalo() {
+        siguiente(4);
+        confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#00f2ff', '#ffeb3b', '#ffffff'] });
+    }
+
+    // --- AQUÍ SE ABRE TU FOTO ---
+    function guardarRecuerdo() {
+        // Asegúrate de que tu foto se llame 'foto.jpg' y esté en la misma carpeta
+        window.open("foto.jpg", "_blank");
+    }
+</script>
+</body>
+</html>
